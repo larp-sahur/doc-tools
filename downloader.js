@@ -37,13 +37,14 @@
   function finder() {
     if (/(^|\.)(youtube\.com|youtu\.be)$/i.test(location.hostname)) { alert('O YouTube não permite baixar vídeos por outras ferramentas.'); return; }
     var id = 'doc-tools-busca', old = document.getElementById(id); if (old) old.remove();
-    var re = /\.(mp4|m4v|webm|mov|ogv|mp3|m4a|ogg)(?=$|[?#])/i, S = {}, add = function (u, sure) { try { u = new URL(u, document.baseURI).href; } catch (e) { return; } if (/^https?:/.test(u) && (sure || re.test(u)) && !/\.m3u8|\.mpd|\.ts(?=$|\?)/i.test(u)) S[u] = 1; };
+    var re = /\.(mp4|m4v|webm|mov|ogv|mp3|m4a|ogg)(?=$|[?#])/i, S = {}, parts = false, add = function (u, sure) { try { u = new URL(u, document.baseURI).href; } catch (e) { return; } if (/\.(m3u8|mpd|m4s)(?=$|[?#])/i.test(u) || /twimg\.com\/.*\/(vid|aud)\/(.*\/)?0\/0\//.test(u)) { parts = true; return; } if (/^https?:/.test(u) && (sure || re.test(u)) && !/\.m3u8|\.mpd|\.ts(?=$|\?)/i.test(u)) S[u] = 1; };
     var see = function (d) { d.querySelectorAll('video,audio').forEach(function (v) { if (v.currentSrc || v.src) add(v.currentSrc || v.src, true); }); d.querySelectorAll('video source,audio source').forEach(function (v) { if (v.src) add(v.src, true); }); d.querySelectorAll('a[href]').forEach(function (a) { add(a.href); }); d.querySelectorAll('meta[property^="og:video"]').forEach(function (m) { add(m.content); }); d.querySelectorAll('iframe').forEach(function (f) { try { if (f.contentDocument) see(f.contentDocument); } catch (e) {} }); };
     var box = document.createElement('div'); box.id = id; box.style.cssText = 'position:fixed;z-index:2147483647;top:12px;right:12px;width:min(420px,calc(100vw - 24px));max-height:80vh;overflow:auto;background:#1b2422;color:#eceff1;border:2px solid #f2b632;padding:14px;font:15px/1.4 system-ui,sans-serif;text-align:left';
     var h = document.createElement('div'); h.style.cssText = 'color:#f2b632;margin-bottom:8px;padding-right:28px'; box.appendChild(h);
     var x = document.createElement('button'); x.textContent = '×'; x.setAttribute('aria-label', 'Fechar'); x.style.cssText = 'position:absolute;top:6px;right:6px;width:32px;height:32px;background:none;border:0;color:#fff;font-size:22px;cursor:pointer'; x.onclick = function () { box.remove(); }; box.appendChild(x);
-    var list = document.createElement('div'), p = document.createElement('div'), all = document.createElement('button'), n = -1, rows = {}, run = null;
+    var list = document.createElement('div'), p = document.createElement('div'), all = document.createElement('button'), n = -1, rows = {}, run = null, was = '';
     all.style.cssText = 'display:block;width:100%;min-height:44px;margin:4px 0 10px;background:#f2b632;color:#14100a;border:0;font:inherit;font-weight:bold;cursor:pointer'; box.appendChild(all); box.appendChild(list);
+    var note = document.createElement('div'); note.textContent = /(^|\.)(x|twitter)\.com$/.test(location.hostname) ? 'O X transmite os vídeos em pedaços, sem um arquivo único para baixar. Use a opção Baixar vídeo do próprio X, quando o autor permitir.' : 'Esta página também transmite vídeo em pedaços, sem um arquivo único. Esses vídeos não entram na lista.'; note.style.cssText = 'padding:8px 0;border-top:1px solid #ffffff22;font-size:14px'; box.appendChild(note);
     var tip = 'Clique em um nome para baixar ou abrir só ele. Se abrir, use o menu de três pontos do vídeo, Fazer download.'; p.style.cssText = 'margin-top:8px;color:#9aa3a8;font-size:13px'; p.textContent = tip; box.appendChild(p);
     var nameOf = function (u) { var t = u.split(/[?#]/)[0].split('/').pop(); try { t = decodeURIComponent(t); } catch (e) {} return t || 'video'; };
     var row = function (u) { var d = document.createElement('div'), a = document.createElement('a'), s = document.createElement('div'); a.href = u; a.target = '_blank'; a.rel = 'noopener'; a.download = ''; a.textContent = nameOf(u); a.style.cssText = 'color:#7ce6ff'; s.style.cssText = 'font-size:13px;color:#9aa3a8'; d.style.cssText = 'padding:8px 0;border-top:1px solid #ffffff22;overflow-wrap:anywhere'; d.appendChild(a); d.appendChild(s); list.appendChild(d); rows[u] = { s: s, st: '' }; };
@@ -61,6 +62,7 @@
         var type = r.headers.get('content-type') || '', tot = +r.headers.get('content-length') || 0, rd = r.body.getReader(), parts = [], got = 0, q;
         if (/html/.test(type)) { rd.cancel(); return mark(u, 'no', 'O link não leva a um vídeo'); }
         while (!(q = await rd.read()).done) { parts.push(q.value); got += q.value.length; if (got > 1.5e9 || tot > 1.5e9) { rd.cancel(); return mark(u, 'no', 'Passa de 1,5 GB. Clique no nome para abrir.'); } mark(u, 'run', 'Baixando, ' + mb(got) + (tot ? ' de ' + mb(tot) : '')); }
+        if (got < 5000) return mark(u, 'no', 'É só um pedaço do vídeo, não o arquivo inteiro.');
         if (!/\.[a-z0-9]{2,4}$/i.test(name)) name += /webm/.test(type) ? '.webm' : /audio\/mpeg/.test(type) ? '.mp3' : '.mp4';
         var b = URL.createObjectURL(new Blob(parts, { type: type })); save(b, name); setTimeout(function () { URL.revokeObjectURL(b); }, 60000); mark(u, 'ok', 'Baixado, ' + mb(got));
       } catch (e) { if (c.signal.aborted) mark(u, '', 'Cancelado'); else mark(u, 'no', 'O site não deixa baixar junto. Clique no nome para abrir.'); }
@@ -73,8 +75,9 @@
     };
     var scan = function () {
       see(document); performance.getEntriesByType('resource').forEach(function (r) { add(r.name); });
-      var L = Object.keys(S); if (L.length === n) return; L.slice(Math.max(n, 0)).forEach(row); n = L.length; p.style.display = n ? '' : 'none'; label();
-      h.textContent = 'Buscador em tempo real: ' + (n ? n + (n > 1 ? ' vídeos ou áudios' : ' vídeo ou áudio') : 'nenhum vídeo ainda. Dê play no vídeo.');
+      var L = Object.keys(S), k = L.length + (parts ? 'p' : ''); if (k === was) return; was = k; L.slice(Math.max(n, 0)).forEach(row); n = L.length; p.style.display = n ? '' : 'none'; label();
+      h.textContent = 'Buscador em tempo real: ' + (n ? n + (n > 1 ? ' vídeos ou áudios' : ' vídeo ou áudio') : parts ? 'nenhum arquivo para baixar' : 'nenhum vídeo ainda. Dê play no vídeo.');
+      note.style.display = parts ? '' : 'none';
     };
     try { performance.setResourceTimingBufferSize(3000); } catch (e) {}
     scan(); var timer = setInterval(function () { if (box.isConnected) scan(); else { clearInterval(timer); if (run) run.abort(); } }, 1000);
