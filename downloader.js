@@ -27,7 +27,7 @@
     let m;
     if (/(^|\.)archive\.org$/.test(u.hostname) && (m = /^\/(?:details|embed|download)\/([^/]+)/.exec(u.pathname))) {
       const d = await json(`https://archive.org/metadata/${m[1]}`);
-      return (d.files || []).filter(f => VID.test(f.name) || AUD.test(f.name)).map(f => ({ url: `https://archive.org/download/${m[1]}/${f.name.split('/').map(encodeURIComponent).join('/')}`, name: f.name.split('/').pop(), size: +f.size || 0 }));
+      return (d.files || []).filter(f => VID.test(f.name) || AUD.test(f.name)).map(f => ({ url: `https://archive.org/cors/${m[1]}/${f.name.split('/').map(encodeURIComponent).join('/')}`, name: f.name.split('/').pop(), size: +f.size || 0 }));
     }
     if (/\.(wikipedia|wikimedia)\.org$/.test(u.hostname) && (m = /\/wiki\/([^/]+:.+)$/.exec(u.pathname)) && VID.test(m[1] + '')) {
       const d = await json(`https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&prop=videoinfo&viprop=url|size|derivatives&titles=File:${encodeURIComponent(decodeURIComponent(m[1]).replace(/^[^:]+:/, ''))}`), i = Object.values(d.query?.pages || {})[0]?.videoinfo?.[0];
