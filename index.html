@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Doc tools</title>
+<meta name="claude:search" content="Doc tools: aplicativo em português para converter arquivos: Word (DOCX) em PDF, Excel (XLSX) em PDF, imagens em PDF, PDF em Word editável, PDF em Excel editável e vídeo em GIF. A pessoa escolhe a conversão, solta os arquivos, ajusta as opções e salva o resultado. Lê páginas digitalizadas com OCR. Visual escuro de videogame, com letras pixeladas, dourado e cantos retos. Conversor de PDF, juntar fotos em PDF, PDF para DOCX, PDF para XLSX, MP4 para GIF.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jersey+10&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0b0f10;--bg2:#1b2422;--card:rgba(24,27,29,.86);--tx:#eceff1;--mu:#9aa3a8;--gd:#f2b632;--or:#ff8a2a;--cy:#7ce6ff;--bd:rgba(255,255,255,.14);--hdr:rgba(255,255,255,.1);--row:rgba(255,255,255,.035);--in:rgba(255,255,255,.06);--sel:#fff;--er:#ff7a7a}
+html{font-synthesis:none;font-size:max(17px,min(1.25vw,30px));background:var(--bg)}
+body{margin:0;min-height:100vh;color:var(--tx);font:400 1.2rem/1.35 "Jersey 10",system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(ellipse 60% 25% at 20% 85%,transparent 70%,rgba(255,138,42,.35) 72%,transparent 75%),radial-gradient(circle at 20% 45%,rgba(124,230,255,.16),transparent 45%),linear-gradient(160deg,var(--bg2),var(--bg));background-attachment:fixed;overflow-x:clip}
+.app,.app *{box-sizing:border-box;min-width:0}
+.app{max-width:52rem;margin:0 auto;padding:1.375rem 1rem 3rem}
+.app h1{font:400 2.6rem/1.1 "Jersey 10",system-ui,sans-serif;margin:.1em 0 .3em;color:var(--gd);padding-bottom:.375rem;border-bottom:1px solid var(--bd);position:relative}
+.app h1::after{content:"";position:absolute;left:0;bottom:-2px;width:8.75rem;height:.1875rem;background:var(--gd)}
+.app h2{margin:-1rem -1rem 1rem;padding:.375rem 1rem;background:var(--hdr);color:var(--gd);font:400 1.25rem/1.3 "Jersey 10",system-ui,sans-serif;display:flex;align-items:center;gap:.5rem}
+.app h2::before{content:"";width:.5rem;height:.5rem;border:1px solid var(--tx);transform:rotate(45deg);flex:none}
+.app button,.app select,.app input{font:inherit;color:var(--tx);background-color:var(--in);border:1px solid var(--bd);border-radius:0;min-height:44px;padding:.4rem .7rem;max-width:100%}
+.app button{background:transparent;cursor:pointer}.app select{cursor:pointer}.app select option{background:#1b2422;color:#eceff1}
+.app button:hover:not(:disabled),.app select:hover,.app input:hover{border-color:var(--sel)}
+.app :focus-visible{outline:2px solid var(--sel);outline-offset:-1px}
+.app button:disabled{opacity:.45;cursor:default}
+.app .btn.go{background:var(--gd);border-color:var(--gd);color:#14110a}.app .btn.go:hover:not(:disabled){background:#ffd062;border-color:var(--sel)}
+[hidden]{display:none!important}
+.cv-host{position:absolute;left:-30000px;top:0;width:2400px;color:#000;color-scheme:light;font:normal 400 16px/normal serif;letter-spacing:normal;font-kerning:none;font-variant-ligatures:none;text-rendering:geometricPrecision;-webkit-text-size-adjust:none}
+.cv-host p.cv-num::before{content:none!important;counter-increment:none!important}.cv-host p.cv-num{display:block!important}.cv-host section>ol{list-style:none;margin:0;padding:8px 0 0}.cv-host sup,.cv-host sub{line-height:0;font-size:.65em}.cv-host .docx{hyphens:manual!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+<style>
+.sub{color:var(--gd);font-size:1rem}.sub::before{content:"✦ "}
+.lead{color:var(--mu);margin:0 0 1rem}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.375rem}
+.app .tabs button{display:flex;align-items:center;gap:.6rem;text-align:left;font-size:1.2rem;line-height:1.1;min-height:3.4rem;padding:.4rem .7rem;background:var(--card);box-shadow:inset 0 0 0 1px transparent}
+.app .tabs button[aria-selected=true]{color:var(--gd);border-color:var(--sel);box-shadow:inset 0 0 0 1px var(--sel)}
+.tabs svg{width:2.7rem;height:2rem;flex:none}
+@media(max-width:560px){.tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.app .tabs button{font-size:1.1rem;gap:.45rem;padding:.35rem .5rem}.tabs svg{width:2.2rem}}
+</style>
+<header>
+<div class="sub">6 ferramentas em um só lugar</div>
+<h1>Doc tools</h1>
+<p class="lead">Seus arquivos são convertidos aqui no seu aparelho e não são enviados a nenhum servidor.</p>
+<div class="tabs" role="tablist" id="tabs">
+<button role="tab" data-m="w2p" id="tab-w2p" aria-controls="panel" aria-selected="true"><svg viewBox="0 0 46 34" aria-hidden="true"><path d="M1 1h13l6 6v26H1z" fill="#2b6cd4"/><path d="M14 1v6h6z" fill="#a9c8f5"/><path d="M5 14h11M5 19h11M5 24h7" stroke="#fff" stroke-width="2"/><path d="M26 1h13l6 6v26H26z" fill="#d93a2b"/><path d="M39 1v6h6z" fill="#f7b5ae"/><circle cx="35.500" cy="20" r="5" fill="#fff"/></svg><span>Word para PDF</span></button>
+<button role="tab" data-m="x2p" id="tab-x2p" aria-controls="panel" aria-selected="false"><svg viewBox="0 0 46 34" aria-hidden="true"><path d="M1 1h13l6 6v26H1z" fill="#1f8a4c"/><path d="M14 1v6h6z" fill="#a6dcbc"/><path d="M5 14h11v13H5zM5 18.500h11M5 23h11M10.500 14v13" fill="none" stroke="#fff" stroke-width="1.600"/><path d="M26 1h13l6 6v26H26z" fill="#d93a2b"/><path d="M39 1v6h6z" fill="#f7b5ae"/><circle cx="35.500" cy="20" r="5" fill="#fff"/></svg><span>Excel para PDF</span></button>
+<button role="tab" data-m="i2p" id="tab-i2p" aria-controls="panel" aria-selected="false"><svg viewBox="0 0 46 34" aria-hidden="true"><path d="M1 6h20v22H1z" fill="#ffd36b"/><path d="M1 28l7-10 5 6 3-4 5 8z" fill="#2f7d55"/><circle cx="15" cy="12" r="2.500" fill="#fff"/><path d="M26 1h13l6 6v26H26z" fill="#d93a2b"/><path d="M39 1v6h6z" fill="#f7b5ae"/><circle cx="35.500" cy="20" r="5" fill="#fff"/></svg><span>Imagens para PDF</span></button>
+<button role="tab" data-m="p2w" id="tab-p2w" aria-controls="panel" aria-selected="false"><svg viewBox="0 0 46 34" aria-hidden="true"><path d="M1 1h13l6 6v26H1z" fill="#d93a2b"/><path d="M14 1v6h6z" fill="#f7b5ae"/><circle cx="10.500" cy="20" r="5" fill="#fff"/><path d="M26 1h13l6 6v26H26z" fill="#2b6cd4"/><path d="M39 1v6h6z" fill="#a9c8f5"/><path d="M30 14h11M30 19h11M30 24h7" stroke="#fff" stroke-width="2"/></svg><span>PDF para Word</span></button>
+<button role="tab" data-m="p2x" id="tab-p2x" aria-controls="panel" aria-selected="false"><svg viewBox="0 0 46 34" aria-hidden="true"><path d="M1 1h13l6 6v26H1z" fill="#d93a2b"/><path d="M14 1v6h6z" fill="#f7b5ae"/><circle cx="10.500" cy="20" r="5" fill="#fff"/><path d="M26 1h13l6 6v26H26z" fill="#1f8a4c"/><path d="M39 1v6h6z" fill="#a6dcbc"/><path d="M30 14h11v13H30zM30 18.500h11M30 23h11M35.500 14v13" fill="none" stroke="#fff" stroke-width="1.600"/></svg><span>PDF para Excel</span></button>
+<button role="tab" data-m="v2g" id="tab-v2g" aria-controls="panel" aria-selected="false"><svg viewBox="0 0 46 34" aria-hidden="true"><path d="M1 5h20v24H1z" fill="#ff7a1a"/><path d="M8 11v12l9-6z" fill="#fff"/><path d="M3 7h2v2H3zM3 25h2v2H3zM17 7h2v2h-2zM17 25h2v2h-2zM10 7h2v2h-2zM10 25h2v2h-2z" fill="#ffd9bd"/><path d="M26 1h13l6 6v26H26z" fill="#8a3fb5"/><path d="M39 1v6h6z" fill="#dcb8ee"/><path d="M33.500 16.500a4 4 0 1 0 0 6v-3h-2M36.500 15v9M42 15.500h-3v8.500M39 19.500h2.500" fill="none" stroke="#fff" stroke-width="1.700"/></svg><span>Vídeo para GIF</span></button>
+</div></header>
+
+<style>
+.card,.out{position:relative;background:var(--card);border-top:1px solid var(--bd);padding:1rem;margin:1.375rem 0;backdrop-filter:blur(.375rem)}
+.card::before,.card::after,.out::before,.out::after{content:"";position:absolute;bottom:-10px;width:.1875rem;height:.1875rem;background:var(--tx);opacity:.7}
+.card::before,.out::before{left:-10px}.card::after,.out::after{right:-10px}
+.drop{display:grid;justify-items:center;align-content:center;gap:.6rem;text-align:center;min-height:11.5rem;padding:1.1rem;border:2px dashed rgba(255,255,255,.28);background:var(--row)}
+.drop.over{border:2px solid var(--gd);background:rgba(242,182,50,.1)}.drop.small{min-height:4.4rem;grid-auto-flow:column;justify-content:center;align-items:center;padding:.6rem}
+.drop b{font-weight:400;font-size:1.5rem;line-height:1.1}.drop.small b{font-size:1.15rem}.drop small{font-size:1.1rem;color:var(--mu)}.drop.small small{display:none}
+.list{list-style:none;margin:.75rem 0 0;padding:0}
+.list li{display:flex;align-items:center;gap:.75rem;padding:.4rem .4rem .4rem .7rem;border:1px solid transparent}.list li:nth-child(odd){background:var(--row)}.list li:hover{border-color:var(--sel)}
+.nm{flex:1;overflow-wrap:anywhere}.nm small,.res small{display:block;color:var(--mu);font-size:1.1rem}.nm input{margin-top:.3rem}.app .err{color:var(--er)}
+.app .ic{width:44px;height:44px;flex:none;padding:0;border-color:transparent;display:grid;place-items:center}.ic:disabled{opacity:.3}
+.ic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:square;stroke-linejoin:miter}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(8.2rem,1fr));gap:.5rem;list-style:none;margin:.75rem 0 0;padding:0}
+.grid li{border:1px solid var(--bd);overflow:hidden;background:var(--row);cursor:grab}.grid li:hover{border-color:var(--sel)}.grid li.drag{opacity:.4}
+.grid .im{height:130px;display:grid;place-items:center;overflow:hidden;padding:8px;background:var(--in)}.grid img{max-width:100%;max-height:114px}
+.grid .cap{padding:.25rem .5rem;font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.grid .ac{display:grid;grid-template-columns:repeat(4,1fr)}.app .grid .ic{width:100%}
+.opts{display:flex;flex-wrap:wrap;gap:.75rem 1rem;margin-top:1rem;align-items:end}
+.opts label,.trim label{display:grid;gap:.2rem;font-size:1.1rem;color:var(--mu)}
+.opts .ck{display:flex;align-items:center;gap:.5rem;min-height:44px;font-size:1.1rem;color:var(--tx)}.app .ck input{width:20px;height:20px;min-height:0;padding:0;accent-color:var(--gd);flex:none}
+.act{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem .8rem;margin-top:1rem}.act .btn.go{font-size:1.25rem;padding-inline:1.1rem}
+#status{color:var(--cy);flex:1 1 12rem}.bar{height:.5rem;background:var(--in);border:1px solid var(--bd);overflow:hidden;margin-top:.8rem}.bar i{display:block;height:100%;width:0;background:repeating-linear-gradient(90deg,var(--gd) 0 .5rem,transparent .5rem .625rem);transition:width .2s}
+.vid{display:grid;grid-template-columns:minmax(0,17rem) minmax(0,1fr);gap:1rem;padding:.75rem;margin-top:.75rem;background:var(--row)}.vid video,.vid .nov{width:100%;max-height:230px;background:#000}.vid .nov{display:grid;place-items:center;min-height:130px;color:var(--mu);font-size:1rem;padding:.8rem;text-align:center}
+.vid .hd{display:flex;gap:.5rem;align-items:start}.trim{display:flex;flex-wrap:wrap;gap:.6rem .9rem;align-items:end;margin-top:.5rem}.trim .in{display:flex;gap:.375rem}.trim input{width:5.5rem}.app .trim .btn{font-size:1rem;color:var(--tx)}.vid .sum{color:var(--gd);margin:.6rem 0 0}.res .th img{max-width:100%;max-height:100%}
+@media(max-width:640px){.vid{grid-template-columns:minmax(0,1fr)}}
+.lim{color:var(--mu);font-size:1.15rem;margin:1rem 0 0;padding-top:.75rem;border-top:1px solid var(--bd)}
+</style>
+<main>
+<section class="card" id="panel" role="tabpanel" aria-labelledby="tab-w2p">
+<h2 id="modo">Word para PDF</h2>
+<div class="drop" id="drop"><b id="dropT">Solte aqui os arquivos do Word</b><button class="btn" id="pick" type="button">Escolher arquivos</button><small id="dropS">Arquivos .docx, um ou vários de uma vez</small></div>
+<input type="file" id="file" multiple hidden accept=".docx">
+<div id="files"></div>
+<div class="opts" id="o-i2p" hidden>
+<label>Tamanho da página<select id="size"><option value="a4">A4</option><option value="carta">Carta</option><option value="oficio">Ofício</option><option value="imagem">Igual à imagem</option></select></label>
+<label>Orientação<select id="orient"><option value="auto">Automática</option><option value="retrato">Retrato</option><option value="paisagem">Paisagem</option></select></label>
+<label>Margem<select id="margin"><option value="0">Sem margem</option><option value="20" selected>Pequena</option><option value="42">Normal</option></select></label>
+<label>Resultado<select id="join"><option value="um">Um PDF com todas</option><option value="varios">Um PDF por imagem</option></select></label>
+</div>
+<div class="opts" id="o-v2g" hidden>
+<label>Largura<select id="gw"><option value="320">320 px</option><option value="480" selected>480 px</option><option value="640">640 px</option><option value="800">800 px</option><option value="0">Original</option></select></label>
+<label>Quadros por segundo<select id="gf"><option value="8">8 (mais leve)</option><option value="12" selected>12</option><option value="15">15</option><option value="20">20</option><option value="25">25 (mais fluido)</option></select></label>
+<label>Velocidade<select id="gs"><option value="0.5">0,5x</option><option value="1" selected>Normal</option><option value="1.5">1,5x</option><option value="2">2x</option><option value="4">4x</option></select></label>
+<label>Qualidade<select id="gq"><option value="alta" selected>Alta</option><option value="media">Média</option><option value="leve">Arquivo leve</option></select></label>
+<label class="ck"><input type="checkbox" id="gl" checked>Repetir sem parar</label>
+</div>
+<div class="opts" id="o-x2p" hidden><label>Encaixe na página<select id="fit"><option value="auto">Automático</option><option value="excel">Igual à impressão do Excel</option><option value="largura">Ajustar à largura da página</option><option value="pagina">Cada aba em uma página</option></select></label></div>
+<div class="opts" id="o-p2x" hidden>
+<label>Abas da planilha<select id="tabsx"><option value="varias">Uma por página</option><option value="uma">Tudo em uma aba</option></select></label>
+<label class="ck"><input type="checkbox" id="vals" checked>Transformar números, datas e totais em valores de cálculo</label>
+</div>
+<div class="opts" id="o-p2w" hidden><label class="ck"><input type="checkbox" id="ocr" checked>Reconhecer o texto de páginas digitalizadas (português)</label></div>
+<div class="act"><button class="btn go" id="run" type="button" disabled>Converter</button><button class="btn" id="clear" type="button" hidden>Limpar lista</button><span id="status" role="status"></span></div>
+<div class="bar" id="bar" hidden><i></i></div>
+<p class="lim" id="lim"></p>
+</section>
+
+<style>
+.inst{margin:1.2rem 0;color:var(--mu)}.inst .btn{margin-right:.5rem;color:var(--tx)}
+.res{display:grid;grid-template-columns:5.5rem minmax(0,1fr) auto;gap:.9rem;align-items:center;padding:.6rem;border:1px solid transparent}.res:nth-child(odd){background:var(--row)}.res:hover{border-color:var(--sel)}
+.res .th{width:5.5rem;height:7rem;display:grid;place-items:center;background:var(--in);overflow:hidden}.res canvas{max-width:4.9rem;max-height:6.4rem}
+.res strong{font-weight:400;font-size:1.2rem;overflow-wrap:anywhere}.res ul{margin:.3rem 0 0;padding-left:1.1rem;font-size:1rem;color:var(--gd)}
+.res .bt{display:flex;gap:.25rem;align-items:center}
+@media(max-width:560px){.res{grid-template-columns:4.4rem minmax(0,1fr)}.res .th{width:4.4rem;height:5.8rem}.res canvas{max-width:3.8rem;max-height:5.2rem}.res .bt{grid-column:1/-1}.res .bt .btn{flex:1}}
+</style>
+<section class="out" id="out" hidden aria-live="polite"><h2>Prontos para salvar</h2><div id="results"></div></section>
+<p class="inst" id="inst" hidden><button class="btn" id="install" type="button">Instalar no computador</button> Abre em janela própria, com ícone.</p>
+</main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@pdf-lib/fontkit@1.1.1/dist/fontkit.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/docx-preview@0.3.6/dist/docx-preview.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
+<script src="docx2pdf.js"></script>
+<script src="img2pdf.js"></script>
+<script src="xlsx2pdf.js"></script>
+<script src="pdf2docx.js"></script>
+<script src="pdf2xlsx.js"></script>
+<script src="vid2gif.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+if (self.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js';
+const MODES = {
+  w2p: { ext: /\.docx$/i, accept: '.docx', t: 'Solte aqui os arquivos do Word', s: 'Arquivos .docx, um ou vários de uma vez', lim: 'Textos, tabelas, listas, imagens, cabeçalhos e numeração de páginas são mantidos. As quebras de página podem mudar um pouco em relação ao Word, e gráficos ou formas desenhadas podem não aparecer.' },
+  x2p: { ext: /\.xls[xm]$/i, accept: '.xlsx,.xlsm', t: 'Solte aqui as planilhas do Excel', s: 'Arquivos .xlsx, um ou vários de uma vez', lim: 'Todas as abas visíveis entram no PDF, com cores, bordas, formas, imagens e gráficos simples. No automático, vale a configuração de impressão salva na planilha; sem ela, as colunas são ajustadas à largura da página.' },
+  v2g: { ext: /\.(mp4|m4v|mov|webm|mkv|avi|wmv|flv|f4v|mpe?g|m2v|vob|ts|mts|m2ts|3gp|3g2|ogv|asf|divx)$/i, accept: 'video/*,.mkv,.avi,.wmv,.flv,.f4v,.vob,.ts,.mts,.m2ts,.3gp,.ogv,.asf,.divx', t: 'Solte aqui os vídeos', s: 'MP4, MOV, WebM, AVI, WMV, MKV, FLV, MPG, 3GP e outros', lim: 'Escolha o trecho de cada vídeo. GIF não tem som e fica pesado depressa: trechos de até 10 segundos, com 480 px, costumam funcionar bem para mensagens e redes sociais.' },
+  i2p: { ext: /\.(jpe?g|png|webp|gif|bmp|svg|avif)$/i, accept: 'image/*', t: 'Solte aqui as imagens', s: 'JPG, PNG, WebP, GIF, BMP ou SVG', lim: 'Arraste as miniaturas ou use as setas para mudar a ordem das páginas.' },
+  p2w: { ext: /\.pdf$/i, accept: '.pdf,application/pdf', t: 'Solte aqui os arquivos PDF', s: 'Com texto ou digitalizados', lim: 'O texto vira parágrafos, títulos, listas e tabelas que você edita no Word. Em páginas com desenho muito elaborado, a posição de alguns itens pode mudar.' },
+  p2x: { ext: /\.pdf$/i, accept: '.pdf,application/pdf', t: 'Solte aqui os arquivos PDF', s: 'Tabelas, relatórios, calendários e formulários', lim: 'Tabelas viram células com cores, bordas e mesclas. Quadros e triângulos coloridos viram formas que você move e edita. As fórmulas não ficam guardadas no PDF, mas os totais que batem com a soma da coluna são recriados.' },
+};
+const ICON = { l: 'M15 5l-7 7 7 7', r: 'M9 5l7 7-7 7', rot: 'M20 11a8 8 0 1 0-2 6M20 5v6h-6', x: 'M6 6l12 12M18 6L6 18' };
+const lists = { w2p: [], x2p: [], i2p: [], p2w: [], p2x: [], v2g: [] }; let mode = 'w2p', busy = false, dl = null, uid = 0;
+const el = (t, p = {}, ...k) => { const e = Object.assign(document.createElement(t), p); e.append(...k); return e; };
+const ic = (k, label, fn, off) => { const b = el('button', { type: 'button', className: 'ic', title: label, disabled: !!off || busy, onclick: fn }); b.setAttribute('aria-label', label); b.innerHTML = `<svg viewBox="0 0 24 24"><path d="${ICON[k]}"/></svg>`; return b; };
+const kb = n => n < 1048576 ? Math.max(1, Math.round(n / 1024)) + ' KB' : (n / 1048576).toFixed(1).replace('.', ',') + ' MB';
+const plural = (n, a, b) => n + ' ' + (n === 1 ? a : b);
+const say = t => $('status').textContent = t;
+
+function show() {
+  const L = lists[mode], M = MODES[mode];
+  document.querySelectorAll('#tabs button').forEach(b => { b.setAttribute('aria-selected', b.dataset.m === mode); b.disabled = busy; b.tabIndex = b.dataset.m === mode ? 0 : -1; });
+  $('modo').textContent = $('tab-' + mode).textContent.trim(); $('panel').setAttribute('aria-labelledby', 'tab-' + mode);
+  $('dropT').textContent = L.length ? 'Adicionar mais' : M.t; $('dropS').textContent = M.s; $('drop').classList.toggle('small', L.length > 0); $('lim').textContent = M.lim;
+  $('file').accept = M.accept; $('o-i2p').hidden = mode !== 'i2p' || !L.length; $('o-p2w').hidden = !mode.startsWith('p2') || !L.length; $('o-v2g').hidden = mode !== 'v2g' || !L.length; $('o-x2p').hidden = mode !== 'x2p' || !L.length; $('o-p2x').hidden = mode !== 'p2x' || !L.length;
+  $('run').disabled = busy || !L.length; $('pick').disabled = busy; $('clear').hidden = !L.length || (busy && mode !== 'v2g'); $('clear').textContent = busy ? 'Cancelar' : 'Limpar lista';
+  $('run').textContent = busy ? 'Convertendo…' : mode === 'v2g' ? 'Criar GIF' : mode === 'p2w' ? 'Converter para Word' : mode === 'p2x' ? 'Converter para Excel' : 'Converter para PDF';
+  const mv = (i, d) => { L.splice(i + d, 0, ...L.splice(i, 1)); show(); };
+  const rm = i => { videoToGif.close(L[i].m); if (L[i].url) URL.revokeObjectURL(L[i].url); L.splice(i, 1); show(); };
+  if (mode === 'v2g') { L.forEach((f, i) => card(f, () => rm(L.indexOf(f)))); $('files').replaceChildren(...L.map(f => f.box)); L.forEach(f => { f.box.querySelectorAll('button,input').forEach(b => b.disabled = busy || (!f.m && !b.classList.contains('ic'))); sum(f); }); }
+  else if (mode === 'i2p') $('files').replaceChildren(L.length ? el('ul', { className: 'grid' }, ...L.map((f, i) => {
+    const im = el('img', { src: f.url, alt: '', draggable: false }); im.style.transform = `rotate(${f.rot}deg)`;
+    const li = el('li', { draggable: !busy, title: f.file.name }, el('div', { className: 'im' }, im), el('div', { className: 'cap', textContent: `${i + 1}. ${f.file.name}` }), el('div', { className: 'ac' }, ic('l', 'Mover para antes', () => mv(i, -1), !i), ic('r', 'Mover para depois', () => mv(i, 1), i === L.length - 1), ic('rot', 'Girar', () => { f.rot = (f.rot + 90) % 360; show(); }), ic('x', 'Remover', () => rm(i))));
+    if (f.err) li.append(el('div', { className: 'cap err', textContent: 'Não abre neste navegador' }));
+    im.onerror = () => { if (!f.err) { f.err = true; show(); } };
+    li.ondragstart = e => { drag = i; li.classList.add('drag'); e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', ''); };
+    li.ondragend = () => { drag = null; li.classList.remove('drag'); };
+    li.ondragover = e => { if (drag !== null) e.preventDefault(); };
+    li.ondrop = e => { if (drag === null) return; e.preventDefault(); e.stopPropagation(); L.splice(i, 0, ...L.splice(drag, 1)); drag = null; show(); };
+    return li;
+  })) : '');
+  else $('files').replaceChildren(L.length ? el('ul', { className: 'list' }, ...L.map((f, i) => {
+    const nm = el('div', { className: 'nm' }, f.file.name, el('small', { textContent: kb(f.file.size) }));
+    if (f.err) nm.append(el('small', { className: 'err', textContent: f.err }));
+    if (f.lock) { const p = el('input', { type: 'password', placeholder: 'Senha do PDF', autocomplete: 'off', value: f.pw || '', oninput: () => f.pw = p.value, onkeydown: e => e.key === 'Enter' && run() }); p.setAttribute('aria-label', 'Senha de ' + f.file.name); nm.append(p); }
+    return el('li', {}, nm, ic('x', 'Remover ' + f.file.name, () => rm(i)));
+  })) : '');
+}
+// cartão de cada vídeo: prévia, início e fim
+const gopt = () => ({ width: +$('gw').value, fps: +$('gf').value, speed: +$('gs').value, quality: $('gq').value, loop: $('gl').checked });
+const sec = v => (Math.round(v * 10) / 10).toString().replace('.', ',');
+function sum(f) { if (!f.m) return; const o = gopt(), len = Math.max(0, f.b - f.a), [w, h] = videoToGif.size(f.m, o.width), n = videoToGif.count(len, o); f.sum.textContent = len < .1 ? 'O fim precisa vir depois do início.' : `GIF de ${sec(len / o.speed)} s, ${w} × ${h} px, ${plural(n, 'quadro', 'quadros')}${n > 400 ? '. É bastante: o arquivo pode ficar grande e demorar.' : ''}`; }
+function card(f, rm) {
+  if (f.box) return;
+  f.view = el('div', { className: 'nov', textContent: 'Abrindo o vídeo…' }); f.sum = el('p', { className: 'sum' }); f.er = el('small', { className: 'err' });
+  const inp = (k, lab, id) => { const i = el('input', { type: 'number', min: 0, step: .1, id: id + f.id, value: 0, oninput: () => { f[k] = Math.max(0, +i.value || 0); if (f.m?.v && !f.m.v.seeking) f.m.v.currentTime = Math.min(f[k], f.m.dur); sum(f); } }); f['i' + k] = i; const b = el('button', { type: 'button', className: 'btn', textContent: 'Usar posição atual', onclick: () => { i.value = f[k] = Math.round(f.m.v.currentTime * 10) / 10; sum(f); } }); f['p' + k] = b; return el('label', { htmlFor: i.id }, lab, el('span', { className: 'in' }, i, b)); };
+  f.box = el('div', { className: 'vid' }, f.view, el('div', {}, el('div', { className: 'hd' }, el('div', { className: 'nm' }, f.file.name, el('small', { textContent: kb(f.file.size) }), f.er), ic('x', 'Remover ' + f.file.name, rm)), el('div', { className: 'trim' }, inp('a', 'Início (segundos)', 'ini'), inp('b', 'Fim (segundos)', 'fim')), f.sum));
+  f.open = videoToGif.open(f.file, f.url, t => f.view.textContent = t).then(m => {
+    f.m = m; f.a = 0; f.b = Math.round(Math.min(m.dur || 5, 10) * 10) / 10; f.ib.value = f.b; f.ia.max = f.ib.max = Math.ceil(m.dur * 10) / 10;
+    if (m.v) { m.v.controls = true; m.v.setAttribute('aria-label', 'Prévia de ' + f.file.name); f.view.replaceWith(m.v); } else { f.view.textContent = `Formato sem prévia no navegador. Duração: ${sec(m.dur)} s. Digite o início e o fim.`; f.pa.hidden = f.pb.hidden = true; }
+    if (m.dur > 10) f.box.querySelector('.nm small').textContent += `, ${sec(m.dur)} s. Marcamos os 10 primeiros segundos.`; if (!busy) show();
+  }, e => { f.er.textContent = e.message; f.view.textContent = 'Sem prévia'; });
+}
+['gw', 'gf', 'gs', 'gq', 'gl'].forEach(i => $(i).addEventListener('change', () => lists.v2g.forEach(sum)));
+let halt = false, drag = null;
+function add(files) {
+  if (busy) return;
+  const all = [...files]; if (!all.length) return;
+  const ok = f => (m => m.ext.test(f.name) || (m === MODES.i2p && f.type.startsWith('image/')) || (m === MODES.v2g && f.type.startsWith('video/')));
+  if (!all.some(f => ok(f)(MODES[mode]))) { const m = Object.keys(MODES).find(k => ok(all[0])(MODES[k])); if (m) mode = m; }
+  const good = all.filter(f => ok(f)(MODES[mode])), bad = all.length - good.length;
+  for (const file of good) lists[mode].push({ id: ++uid, file, rot: 0, url: mode === 'i2p' || mode === 'v2g' ? URL.createObjectURL(file) : null });
+  const doc = all.some(f => /\.doc$/i.test(f.name)), xls = all.some(f => /\.xls$/i.test(f.name));
+  say(bad ? xls ? 'O formato .xls antigo não é aceito. No Excel, use Salvar como e escolha .xlsx.' : doc ? 'O formato .doc antigo não é aceito. No Word, use Salvar como e escolha .docx.' : `${plural(bad, 'arquivo não serve', 'arquivos não servem')} para esta conversão e ficou de fora.`.replace('servem para esta conversão e ficou', 'servem para esta conversão e ficaram') : '');
+  show();
+}
+const bar = p => { $('bar').hidden = p == null; $('bar').firstElementChild.style.width = (p || 0) * 100 + '%'; };
+const step = (i, n) => s => { say((n > 1 ? `Arquivo ${i + 1} de ${n}. ` : '') + s); const m = /(?:Página|Imagem) (\d+) de (\d+)/.exec(s); bar((i + (m ? (m[1] - .5) / m[2] : .05)) / n); };
+const base = n => n.replace(/\.[^.]+$/, '');
+async function run() {
+  if (busy || !lists[mode].length) return;
+  if (!self.PDFLib || !self.JSZip || !self.docx || !self.pdfjsLib || !self.fontkit) { say('Uma parte do aplicativo não carregou. Verifique a internet e recarregue a página.'); return; }
+  busy = true; const L = [...lists[mode]]; L.forEach(f => { if (mode !== 'i2p') f.err = null; }); show(); let good = 0, fail = 0;
+  try {
+    if (mode === 'v2g') {
+      halt = false;
+      for (let i = 0; i < L.length && !halt; i++) { const f = L[i], pre = L.length > 1 ? `Vídeo ${i + 1} de ${L.length}. ` : ''; try {
+        f.er.textContent = ''; say(pre + 'Abrindo o vídeo'); await f.open; if (!f.m) { fail++; continue; } if (f.b - f.a < .1) throw new Error('O fim precisa vir depois do início.');
+        result(base(f.file.name) + '.gif', await videoToGif.convert(f.m, f.a, f.b, gopt(), (s, p, z) => { say(pre + s + (z ? `, ${kb(z)} até agora` : '')); bar((i + p) / L.length); }, () => halt)); good++;
+      } catch (e) { if (e.stop) break; fail++; console.error(e); f.er.textContent = /[áéíóúãõç]/.test(e.message) ? e.message : 'Não foi possível converter este vídeo.'; } }
+    } else if (mode === 'i2p') {
+      const opt = { size: $('size').value, orient: $('orient').value, margin: $('margin').value }, one = $('join').value === 'um';
+      const groups = one ? [L] : L.map(f => [f]);
+      for (let i = 0; i < groups.length; i++) try { const n = base(groups[i][0].file.name) + (one && L.length > 1 ? ' e outras' : ''); result(n + '.pdf', await imagesToPdf.convert(groups[i], opt, n, step(i, groups.length))); good++; } catch (e) { fail++; say(e.message); console.error(e); }
+    } else for (let i = 0; i < L.length; i++) {
+      const f = L[i], n = base(f.file.name);
+      try {
+        const buf = new Uint8Array(await f.file.arrayBuffer());
+        if (mode === 'w2p') result(n + '.pdf', await docxToPdf.convert(buf, n, step(i, L.length)));
+        else if (mode === 'x2p') { if (!self.SSF) await docxToPdf.loadScript('https://cdn.jsdelivr.net/npm/ssf@0.11.2/ssf.js'); result(n + '.pdf', await xlsxToPdf.convert(buf, n, { fit: $('fit').value }, step(i, L.length))); }
+        else if (mode === 'p2x') result(n + '.xlsx', await pdfToXlsx.convert(buf, n, { ocr: $('ocr').checked, password: f.pw, values: $('vals').checked, one: $('tabsx').value === 'uma' }, step(i, L.length)));
+        else result(n + '.docx', await pdfToDocx.convert(buf, n, { ocr: $('ocr').checked, password: f.pw }, step(i, L.length)));
+        f.lock = false; good++; lists[mode] = lists[mode].filter(x => x !== f);
+      } catch (e) { fail++; console.error(e); f.lock = !!e.password; f.err = /[áéíóúãõç. ]/.test(e.message) && !/undefined|null|not a function|Cannot|Failed/i.test(e.message) ? e.message : 'Não foi possível converter este arquivo.'; }
+    }
+  } finally {
+    busy = false; bar(null); show(); if (halt) { halt = false; say('Conversão cancelada.'); } else
+    if (good) say(fail ? `${plural(good, 'arquivo pronto', 'arquivos prontos')}, ${fail} com problema.` : 'Pronto. Salve o resultado abaixo.'); else if (mode !== 'i2p') say('Nenhum arquivo convertido. Veja o motivo na lista.');
+    if (good) $('out').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
+}
+function result(name, r) {
+  const blob = new Blob([r.data]), pdf = name.endsWith('.pdf'), gif = name.endsWith('.gif'), s = r.stats, xl = name.endsWith('.xlsx');
+  const parts = gif ? [`${r.w} × ${r.h} px`, sec(r.secs) + ' s', plural(r.frames, 'quadro', 'quadros'), kb(blob.size)] : [plural(r.pages, 'página', 'páginas'), kb(blob.size)];
+  if (s) { if (s.sheets > 1 && pdf) parts.push(plural(s.sheets, 'aba', 'abas')); if (s.tables) parts.push(plural(s.tables, 'tabela', 'tabelas')); if (s.images) parts.push(plural(s.images, 'imagem', 'imagens')); if (s.shapes) parts.push(plural(s.shapes, 'forma', 'formas')); if (s.ocr) parts.push(plural(s.ocr, 'página reconhecida', 'páginas reconhecidas')); }
+  const th = el('div', { className: 'th' }), note = el('small'), b = el('button', { className: 'btn go', type: 'button', textContent: gif ? 'Salvar GIF' : pdf ? 'Salvar PDF' : xl ? 'Salvar Excel' : 'Salvar Word' });
+  const box = el('article', { className: 'res' }, th, el('div', {}, el('strong', { textContent: name }), el('small', { textContent: parts.join(', ') }), ...(r.warn.length ? [el('ul', {}, ...r.warn.map(w => el('li', { textContent: w })))] : []), note), el('div', { className: 'bt' }, b, ic('x', 'Tirar da lista', () => { box.remove(); $('out').hidden = !$('results').children.length; })));
+  box.querySelector('.ic').disabled = false;
+  b.onclick = async () => {
+    if (!self.claude) { const a = el('a', { href: URL.createObjectURL(blob), download: name }); a.click(); return; }
+    b.disabled = true;
+    try { dl ||= await claude.use('downloads'); if (!dl) throw { code: 'unavailable' }; await dl.save({ filename: name, data: blob }); note.textContent = 'Salvo.'; }
+    catch (e) { note.textContent = e.code === 'declined' ? 'Você cancelou. O arquivo continua aqui.' : e.code === 'rate_limited' ? 'Já há um pedido de download aberto. Responda a ele e tente de novo.' : 'Não dá para salvar por aqui. Abra o aplicativo no navegador, com a sua conta Claude, e tente de novo.'; }
+    b.disabled = false;
+  };
+  $('results').prepend(box); $('out').hidden = false;
+  if (gif) th.append(el('img', { src: URL.createObjectURL(new Blob([r.data], { type: 'image/gif' })), alt: 'Prévia do GIF' })); else if (pdf) thumb(r.data.slice(), th); else if (xl) th.innerHTML = '<svg viewBox="0 0 60 78" width="60" aria-hidden="true"><path d="M1 1h42l16 16v60H1z" fill="#1f8a4c"/><path d="M43 1v16h16z" fill="#a6dcbc"/><path d="M11 30h38v34H11zM11 41h38M11 52h38M24 30v34M37 30v34" fill="none" stroke="#fff" stroke-width="3"/></svg>'; else th.innerHTML = '<svg viewBox="0 0 60 78" width="60" aria-hidden="true"><path d="M1 1h42l16 16v60H1z" fill="#2b6cd4"/><path d="M43 1v16h16z" fill="#a9c8f5"/><path d="M12 32h36M12 42h36M12 52h36M12 62h22" stroke="#fff" stroke-width="4"/></svg>';
+}
+async function thumb(data, th) {
+  try { const d = await pdfjsLib.getDocument({ data, isEvalSupported: false, verbosity: 0 }).promise, p = await d.getPage(1), v0 = p.getViewport({ scale: 1 }), v = p.getViewport({ scale: 260 / Math.max(v0.width, v0.height) }), c = el('canvas', { width: v.width, height: v.height }); await p.render({ canvasContext: c.getContext('2d'), viewport: v }).promise; th.append(c); d.destroy(); } catch {}
+}
+$('pick').onclick = () => $('file').click();
+$('file').onchange = e => { add(e.target.files); e.target.value = ''; };
+$('run').onclick = run;
+$('clear').onclick = () => { if (busy) { halt = true; say('Cancelando…'); return; } lists[mode].forEach(f => videoToGif.close(f.m)); lists[mode].forEach(f => f.url && URL.revokeObjectURL(f.url)); lists[mode] = []; say(''); show(); };
+$('tabs').onclick = e => { const b = e.target.closest('button'); if (b && !busy) { mode = b.dataset.m; say(''); show(); } };
+$('tabs').onkeydown = e => { const d = { ArrowRight: 1, ArrowLeft: 5 }[e.key]; if (!d || busy) return; const k = Object.keys(MODES); mode = k[(k.indexOf(mode) + d) % 6]; show(); $('tab-' + mode).focus(); };
+let depth = 0; const isF = e => e.dataTransfer?.types.includes('Files');
+addEventListener('dragenter', e => { if (isF(e)) { depth++; $('drop').classList.add('over'); } });
+addEventListener('dragleave', e => { if (isF(e) && --depth <= 0) { depth = 0; $('drop').classList.remove('over'); } });
+addEventListener('dragover', e => { if (isF(e)) e.preventDefault(); });
+addEventListener('drop', e => { if (!isF(e)) return; e.preventDefault(); depth = 0; $('drop').classList.remove('over'); add(e.dataTransfer.files); });
+addEventListener('paste', e => { if (e.clipboardData?.files.length) add(e.clipboardData.files); });
+show();
+// aplicativo de janela própria, onde o Claude para computador oferece isso
+(async () => {
+  const d = await self.claude?.use('desktop'); if (!d) return;
+  if (d.app) { // já é a janela instalada: desenha o ícone
+    const c = el('canvas', { width: 256, height: 256 }), g = c.getContext('2d'), sheet = (x, y, f, t) => { g.fillStyle = f; g.fill(new Path2D(`M${x} ${y}h64l28 28v112h-92z`)); g.fillStyle = t; g.fill(new Path2D(`M${x + 64} ${y}v28h28z`)); };
+    g.fillStyle = '#4fb3e8'; g.beginPath(); g.roundRect(8, 8, 240, 240, 54); g.fill(); sheet(42, 46, '#2b6cd4', '#a9c8f5'); sheet(122, 74, '#d93a2b', '#f7b5ae');
+    d.app.dock.setIcon(c.toDataURL('image/png')).catch(() => {}); return;
+  }
+  const draw = s => { $('inst').hidden = s !== 'available'; }; draw(await d.install.state());
+  $('install').onclick = () => d.install.request().then(s => s === 'cancelled' || draw(s)).catch(() => {});
+})().catch(() => {});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('select,#ocr').forEach(e=>{was[e.id]=v(e)}));addEventListener('input',e=>{if(e.target.id in was){t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).map(i=>[i,was[i],v($(i))])}))}},true);h?.ready(async d=>{await L;d._?.forEach(([i,a,b])=>{const e=$(i);if(e&&was[i]===a){if(b===!!b)e.checked=b;else e.value=b}})})</script>
+</body>
+</html>
