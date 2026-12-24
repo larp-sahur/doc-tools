@@ -1,6 +1,10 @@
 # Doc tools
 
-Conversor de arquivos que roda inteiro no navegador. Os arquivos não são enviados a nenhum servidor.
+Ferramentas de arquivos e mídia que rodam inteiras no navegador. Os arquivos não são enviados a nenhum servidor.
+
+Acesse em <https://larp-sahur.github.io/doc-tools/>.
+
+## Doc tools
 
 | Conversão | O que faz |
 |---|---|
@@ -11,9 +15,17 @@ Conversor de arquivos que roda inteiro no navegador. Os arquivos não são envia
 | PDF para Excel | Tabelas viram células, desenhos viram formas editáveis e números viram valores |
 | Vídeo para GIF | MP4, MOV, WebM, AVI, WMV, MKV, FLV e outros, com escolha do trecho |
 
+## Downloader tools
+
+- **Vídeo de um link:** procura vídeos em links diretos, no Internet Archive, no Wikimedia Commons, no PeerTube e em sites que liberam a leitura (CORS). Baixa em MP4, MP3 ou no formato original.
+- **Botão de favoritos:** para sites que bloqueiam a leitura. Ele roda dentro da página visitada e lista os arquivos de vídeo dela.
+- **Conversor:** transforma um vídeo ou áudio do aparelho em MP4 ou MP3.
+
+Não baixa vídeos do YouTube, transmissões em pedaços (HLS, DASH) nem vídeos protegidos. Baixe só o que é seu ou o que você tem permissão para baixar.
+
 ## Como abrir
 
-O aplicativo precisa ser servido por HTTP; abrir o `index.html` com dois cliques não basta. Na pasta do projeto:
+Para rodar no seu computador, o aplicativo precisa ser servido por HTTP; abrir o `index.html` com dois cliques não basta. Na pasta do projeto:
 
 ```
 python3 -m http.server 8000
@@ -32,6 +44,7 @@ Depois, acesse <http://localhost:8000>. É preciso internet, porque parte das bi
 | `pdf2docx.js` | Leitura de PDF, OCR e geração do Word |
 | `pdf2xlsx.js` | PDF para Excel (usa a leitura de `pdf2docx.js`) |
 | `vid2gif.js`, `gif-worker.js`, `video-worker.js` | Vídeo para GIF |
+| `downloader.js` | Busca de vídeos em links, download e conversão para MP4 e MP3 |
 | `font-*.js` | Fontes incorporadas aos PDFs |
 | `ocr-por.js` | Modelo de português do OCR |
 | `ffmpeg-wasm.js` | Leitor de vídeo para formatos que o navegador não abre |

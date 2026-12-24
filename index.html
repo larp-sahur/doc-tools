@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Doc tools</title>
-<meta name="claude:search" content="Doc tools: aplicativo em português para converter arquivos: Word (DOCX) em PDF, Excel (XLSX) em PDF, imagens em PDF, PDF em Word editável, PDF em Excel editável e vídeo em GIF. A pessoa escolhe a conversão, solta os arquivos, ajusta as opções e salva o resultado. Lê páginas digitalizadas com OCR. Visual escuro de videogame, com letras pixeladas, dourado e cantos retos. Conversor de PDF, juntar fotos em PDF, PDF para DOCX, PDF para XLSX, MP4 para GIF.">
+<meta name="claude:search" content="Doc tools: aplicativo em português para converter arquivos: Word (DOCX) em PDF, Excel (XLSX) em PDF, imagens em PDF, PDF em Word editável, PDF em Excel editável e vídeo em GIF. Tem também a aba Downloader tools, que procura vídeos em um link e converte mídia para MP4 ou MP3. A pessoa escolhe a conversão, solta os arquivos, ajusta as opções e salva o resultado. Lê páginas digitalizadas com OCR. Visual escuro de videogame, com letras pixeladas, dourado e cantos retos. Conversor de PDF, juntar fotos em PDF, PDF para DOCX, PDF para XLSX, MP4 para GIF.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jersey+10&display=swap">
 <style>
 :root{color-scheme:dark;--bg:#0b0f10;--bg2:#1b2422;--card:rgba(24,27,29,.86);--tx:#eceff1;--mu:#9aa3a8;--gd:#f2b632;--or:#ff8a2a;--cy:#7ce6ff;--bd:rgba(255,255,255,.14);--hdr:rgba(255,255,255,.1);--row:rgba(255,255,255,.035);--in:rgba(255,255,255,.06);--sel:#fff;--er:#ff7a7a}
@@ -12,8 +12,6 @@ html{font-synthesis:none;font-size:max(17px,min(1.25vw,30px));background:var(--b
 body{margin:0;min-height:100vh;color:var(--tx);font:400 1.2rem/1.35 "Jersey 10",system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(ellipse 60% 25% at 20% 85%,transparent 70%,rgba(255,138,42,.35) 72%,transparent 75%),radial-gradient(circle at 20% 45%,rgba(124,230,255,.16),transparent 45%),linear-gradient(160deg,var(--bg2),var(--bg));background-attachment:fixed;overflow-x:clip}
 .app,.app *{box-sizing:border-box;min-width:0}
 .app{max-width:52rem;margin:0 auto;padding:1.375rem 1rem 3rem}
-.app h1{font:400 2.6rem/1.1 "Jersey 10",system-ui,sans-serif;margin:.1em 0 .3em;color:var(--gd);padding-bottom:.375rem;border-bottom:1px solid var(--bd);position:relative}
-.app h1::after{content:"";position:absolute;left:0;bottom:-2px;width:8.75rem;height:.1875rem;background:var(--gd)}
 .app h2{margin:-1rem -1rem 1rem;padding:.375rem 1rem;background:var(--hdr);color:var(--gd);font:400 1.25rem/1.3 "Jersey 10",system-ui,sans-serif;display:flex;align-items:center;gap:.5rem}
 .app h2::before{content:"";width:.5rem;height:.5rem;border:1px solid var(--tx);transform:rotate(45deg);flex:none}
 .app button,.app select,.app input{font:inherit;color:var(--tx);background-color:var(--in);border:1px solid var(--bd);border-radius:0;min-height:44px;padding:.4rem .7rem;max-width:100%}
@@ -31,7 +29,9 @@ body{margin:0;min-height:100vh;color:var(--tx);font:400 1.2rem/1.35 "Jersey 10",
 <body>
 <div class="app">
 <style>
-.sub{color:var(--gd);font-size:1rem}.sub::before{content:"✦ "}
+.app nav.big{display:flex;flex-wrap:wrap;gap:0 2rem;border-bottom:1px solid var(--bd);margin:0 0 .9rem}
+.app nav.big button{font-size:2.6rem;line-height:1.1;border:0;padding:.1em 0 .25em;color:var(--mu);border-bottom:.1875rem solid transparent;margin-bottom:-2px}.app nav.big button:hover{color:var(--tx)}.app nav.big button[aria-selected=true]{color:var(--gd);border-bottom-color:var(--gd)}
+@media(max-width:560px){.app nav.big{gap:0 1.1rem}.app nav.big button{font-size:1.55rem}}
 .lead{color:var(--mu);margin:0 0 1rem}
 .tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.375rem}
 .app .tabs button{display:flex;align-items:center;gap:.6rem;text-align:left;font-size:1.2rem;line-height:1.1;min-height:3.4rem;padding:.4rem .7rem;background:var(--card);box-shadow:inset 0 0 0 1px transparent}
@@ -40,8 +40,8 @@ body{margin:0;min-height:100vh;color:var(--tx);font:400 1.2rem/1.35 "Jersey 10",
 @media(max-width:560px){.tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.app .tabs button{font-size:1.1rem;gap:.45rem;padding:.35rem .5rem}.tabs svg{width:2.2rem}}
 </style>
 <header>
-<div class="sub">6 ferramentas em um só lugar</div>
-<h1>Doc tools</h1>
+<nav class="big" role="tablist" aria-label="Ferramentas"><button role="tab" type="button" id="go-doc" aria-controls="doc" aria-selected="true">Doc tools</button><button role="tab" type="button" id="go-down" aria-controls="down" aria-selected="false">Downloader tools</button></nav>
+<div data-v="doc">
 <p class="lead">Seus arquivos são convertidos aqui no seu aparelho e não são enviados a nenhum servidor.</p>
 <div class="tabs" role="tablist" id="tabs">
 <button role="tab" data-m="w2p" id="tab-w2p" aria-controls="panel" aria-selected="true"><svg viewBox="0 0 46 34" aria-hidden="true"><path d="M1 1h13l6 6v26H1z" fill="#2b6cd4"/><path d="M14 1v6h6z" fill="#a9c8f5"/><path d="M5 14h11M5 19h11M5 24h7" stroke="#fff" stroke-width="2"/><path d="M26 1h13l6 6v26H26z" fill="#d93a2b"/><path d="M39 1v6h6z" fill="#f7b5ae"/><circle cx="35.500" cy="20" r="5" fill="#fff"/></svg><span>Word para PDF</span></button>
@@ -50,7 +50,7 @@ body{margin:0;min-height:100vh;color:var(--tx);font:400 1.2rem/1.35 "Jersey 10",
 <button role="tab" data-m="p2w" id="tab-p2w" aria-controls="panel" aria-selected="false"><svg viewBox="0 0 46 34" aria-hidden="true"><path d="M1 1h13l6 6v26H1z" fill="#d93a2b"/><path d="M14 1v6h6z" fill="#f7b5ae"/><circle cx="10.500" cy="20" r="5" fill="#fff"/><path d="M26 1h13l6 6v26H26z" fill="#2b6cd4"/><path d="M39 1v6h6z" fill="#a9c8f5"/><path d="M30 14h11M30 19h11M30 24h7" stroke="#fff" stroke-width="2"/></svg><span>PDF para Word</span></button>
 <button role="tab" data-m="p2x" id="tab-p2x" aria-controls="panel" aria-selected="false"><svg viewBox="0 0 46 34" aria-hidden="true"><path d="M1 1h13l6 6v26H1z" fill="#d93a2b"/><path d="M14 1v6h6z" fill="#f7b5ae"/><circle cx="10.500" cy="20" r="5" fill="#fff"/><path d="M26 1h13l6 6v26H26z" fill="#1f8a4c"/><path d="M39 1v6h6z" fill="#a6dcbc"/><path d="M30 14h11v13H30zM30 18.500h11M30 23h11M35.500 14v13" fill="none" stroke="#fff" stroke-width="1.600"/></svg><span>PDF para Excel</span></button>
 <button role="tab" data-m="v2g" id="tab-v2g" aria-controls="panel" aria-selected="false"><svg viewBox="0 0 46 34" aria-hidden="true"><path d="M1 5h20v24H1z" fill="#ff7a1a"/><path d="M8 11v12l9-6z" fill="#fff"/><path d="M3 7h2v2H3zM3 25h2v2H3zM17 7h2v2h-2zM17 25h2v2h-2zM10 7h2v2h-2zM10 25h2v2h-2z" fill="#ffd9bd"/><path d="M26 1h13l6 6v26H26z" fill="#8a3fb5"/><path d="M39 1v6h6z" fill="#dcb8ee"/><path d="M33.500 16.500a4 4 0 1 0 0 6v-3h-2M36.500 15v9M42 15.500h-3v8.500M39 19.500h2.500" fill="none" stroke="#fff" stroke-width="1.700"/></svg><span>Vídeo para GIF</span></button>
-</div></header>
+</div></div></header>
 
 <style>
 .card,.out{position:relative;background:var(--card);border-top:1px solid var(--bd);padding:1rem;margin:1.375rem 0;backdrop-filter:blur(.375rem)}
@@ -74,11 +74,12 @@ body{margin:0;min-height:100vh;color:var(--tx);font:400 1.2rem/1.35 "Jersey 10",
 .act{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem .8rem;margin-top:1rem}.act .btn.go{font-size:1.25rem;padding-inline:1.1rem}
 #status{color:var(--cy);flex:1 1 12rem}.bar{height:.5rem;background:var(--in);border:1px solid var(--bd);overflow:hidden;margin-top:.8rem}.bar i{display:block;height:100%;width:0;background:repeating-linear-gradient(90deg,var(--gd) 0 .5rem,transparent .5rem .625rem);transition:width .2s}
 .vid{display:grid;grid-template-columns:minmax(0,17rem) minmax(0,1fr);gap:1rem;padding:.75rem;margin-top:.75rem;background:var(--row)}.vid video,.vid .nov{width:100%;max-height:230px;background:#000}.vid .nov{display:grid;place-items:center;min-height:130px;color:var(--mu);font-size:1rem;padding:.8rem;text-align:center}
-.vid .hd{display:flex;gap:.5rem;align-items:start}.trim{display:flex;flex-wrap:wrap;gap:.6rem .9rem;align-items:end;margin-top:.5rem}.trim .in{display:flex;gap:.375rem}.trim input{width:5.5rem}.app .trim .btn{font-size:1rem;color:var(--tx)}.vid .sum{color:var(--gd);margin:.6rem 0 0}.res .th img{max-width:100%;max-height:100%}
+.vid .hd{display:flex;gap:.5rem;align-items:start}.trim{display:flex;flex-wrap:wrap;gap:.6rem .9rem;align-items:end;margin-top:.5rem}.trim .in{display:flex;gap:.375rem}.trim input{width:5.5rem}.app .trim .btn{font-size:1rem;color:var(--tx)}.vid .sum{color:var(--gd);margin:.6rem 0 0}.res .th img,.res .th video{max-width:100%;max-height:100%}
 @media(max-width:640px){.vid{grid-template-columns:minmax(0,1fr)}}
 .lim{color:var(--mu);font-size:1.15rem;margin:1rem 0 0;padding-top:.75rem;border-top:1px solid var(--bd)}
 </style>
 <main>
+<div id="doc" data-v="doc" role="tabpanel" aria-labelledby="go-doc">
 <section class="card" id="panel" role="tabpanel" aria-labelledby="tab-w2p">
 <h2 id="modo">Word para PDF</h2>
 <div class="drop" id="drop"><b id="dropT">Solte aqui os arquivos do Word</b><button class="btn" id="pick" type="button">Escolher arquivos</button><small id="dropS">Arquivos .docx, um ou vários de uma vez</small></div>
@@ -107,6 +108,36 @@ body{margin:0;min-height:100vh;color:var(--tx);font:400 1.2rem/1.35 "Jersey 10",
 <div class="bar" id="bar" hidden><i></i></div>
 <p class="lim" id="lim"></p>
 </section>
+</div>
+
+<style>
+.dform{display:flex;gap:.5rem}.app .dform input{flex:1;min-height:3rem}.dform .btn{font-size:1.25rem}
+.app a.btn{display:inline-flex;align-items:center;min-height:44px;padding:.4rem .7rem;border:1px solid var(--bd);color:var(--tx);text-decoration:none}.app a.btn:hover{border-color:var(--sel)}
+#down .err{color:var(--er)}#down #dst{color:var(--cy);margin:.8rem 0 0}#down #dst.err{color:var(--er)}#dst:empty{display:none}#dstop{margin-top:.6rem}#down p{margin:.2rem 0 .8rem}#down p.lim{margin:1rem 0 0}
+.bts{display:flex;flex-wrap:wrap;gap:.375rem;justify-content:flex-end}
+.note{border:1px solid var(--gd);padding:.7rem .8rem;margin-bottom:1rem}.note .btn{margin-top:.5rem}
+.app a.fav{border:2px solid var(--gd);color:var(--gd);cursor:grab}
+#mgo{display:flex;flex-wrap:wrap;gap:.6rem .8rem;align-items:center;margin-top:.8rem}#mname{flex:1 1 100%;overflow-wrap:anywhere}
+@media(max-width:560px){.dform{flex-wrap:wrap}.app .dform input{flex:1 1 100%}#found li{flex-wrap:wrap}.bts{justify-content:flex-start}}
+</style>
+<div id="down" data-v="down" role="tabpanel" aria-labelledby="go-down" hidden>
+<section class="card"><h2>Baixar vídeo de um link</h2>
+<div class="note" id="dinside" hidden>Dentro do Claude, o aplicativo não pode acessar outros sites. Para procurar vídeos em links, use a versão do GitHub.<br><a class="btn" id="dgit" target="_blank" rel="noopener" href="https://larp-sahur.github.io/doc-tools/#downloader">Abrir a versão do GitHub</a></div>
+<form class="dform" id="dform"><input type="text" inputmode="url" id="durl" aria-label="Link da página ou do vídeo" placeholder="Cole o link da página ou do vídeo" autocomplete="off" spellcheck="false"><button class="btn go" id="dgo" type="submit">Procurar</button></form>
+<div id="dwork"><p id="dst" role="status"></p><div class="bar" id="dbar" hidden><i></i></div><button class="btn" id="dstop" type="button" hidden>Cancelar</button></div>
+<ul class="list" id="found"></ul>
+<p class="lim">Funciona com links diretos de vídeo, Internet Archive, Wikimedia Commons, PeerTube e sites que liberam a leitura. Baixe só o que é seu ou o que você tem permissão para baixar. Vídeos do YouTube não são baixados aqui.</p>
+</section>
+<div class="card" id="favbox"><h2>O site bloqueou a busca?</h2>
+<p>Arraste este botão para a barra de favoritos do navegador. Depois, abra a página do vídeo, dê play e clique nele: a lista de vídeos aparece na própria página.</p>
+<a class="btn fav" id="fav" href="#downloader">Buscar vídeos nesta página</a></div>
+<section class="card"><h2>Converter para MP4 ou MP3</h2>
+<p>Escolha um vídeo ou áudio do seu aparelho. Ele não é enviado a nenhum servidor.</p>
+<button class="btn" id="mpick" type="button">Escolher arquivo</button><input type="file" id="mfile" hidden accept="video/*,audio/*,.mkv,.avi,.wmv,.flv,.ts,.3gp">
+<div id="mgo" hidden><span id="mname"></span><button class="btn go" id="m4" type="button">Gerar MP4</button><button class="btn go" id="m3" type="button">Gerar MP3</button></div>
+<div class="opts"><label>Qualidade do MP3<select id="rate"><option value="128">128 kbps (menor)</option><option value="192" selected>192 kbps</option><option value="320">320 kbps (melhor)</option></select></label></div>
+</section>
+</div>
 
 <style>
 .inst{margin:1.2rem 0;color:var(--mu)}.inst .btn{margin-right:.5rem;color:var(--tx)}
@@ -245,10 +276,10 @@ async function run() {
   }
 }
 function result(name, r) {
-  const blob = new Blob([r.data]), pdf = name.endsWith('.pdf'), gif = name.endsWith('.gif'), s = r.stats, xl = name.endsWith('.xlsx');
-  const parts = gif ? [`${r.w} × ${r.h} px`, sec(r.secs) + ' s', plural(r.frames, 'quadro', 'quadros'), kb(blob.size)] : [plural(r.pages, 'página', 'páginas'), kb(blob.size)];
+  const blob = new Blob([r.data]), pdf = name.endsWith('.pdf'), gif = name.endsWith('.gif'), med = r.media && (/\.(\w+)$/.exec(name) || [, 'arquivo'])[1].toUpperCase(), s = r.stats, xl = name.endsWith('.xlsx');
+  const parts = med ? [med, kb(blob.size)] : gif ? [`${r.w} × ${r.h} px`, sec(r.secs) + ' s', plural(r.frames, 'quadro', 'quadros'), kb(blob.size)] : [plural(r.pages, 'página', 'páginas'), kb(blob.size)];
   if (s) { if (s.sheets > 1 && pdf) parts.push(plural(s.sheets, 'aba', 'abas')); if (s.tables) parts.push(plural(s.tables, 'tabela', 'tabelas')); if (s.images) parts.push(plural(s.images, 'imagem', 'imagens')); if (s.shapes) parts.push(plural(s.shapes, 'forma', 'formas')); if (s.ocr) parts.push(plural(s.ocr, 'página reconhecida', 'páginas reconhecidas')); }
-  const th = el('div', { className: 'th' }), note = el('small'), b = el('button', { className: 'btn go', type: 'button', textContent: gif ? 'Salvar GIF' : pdf ? 'Salvar PDF' : xl ? 'Salvar Excel' : 'Salvar Word' });
+  const th = el('div', { className: 'th' }), note = el('small'), b = el('button', { className: 'btn go', type: 'button', textContent: med ? 'Salvar ' + med : gif ? 'Salvar GIF' : pdf ? 'Salvar PDF' : xl ? 'Salvar Excel' : 'Salvar Word' });
   const box = el('article', { className: 'res' }, th, el('div', {}, el('strong', { textContent: name }), el('small', { textContent: parts.join(', ') }), ...(r.warn.length ? [el('ul', {}, ...r.warn.map(w => el('li', { textContent: w })))] : []), note), el('div', { className: 'bt' }, b, ic('x', 'Tirar da lista', () => { box.remove(); $('out').hidden = !$('results').children.length; })));
   box.querySelector('.ic').disabled = false;
   b.onclick = async () => {
@@ -259,11 +290,19 @@ function result(name, r) {
     b.disabled = false;
   };
   $('results').prepend(box); $('out').hidden = false;
-  if (gif) th.append(el('img', { src: URL.createObjectURL(new Blob([r.data], { type: 'image/gif' })), alt: 'Prévia do GIF' })); else if (pdf) thumb(r.data.slice(), th); else if (xl) th.innerHTML = '<svg viewBox="0 0 60 78" width="60" aria-hidden="true"><path d="M1 1h42l16 16v60H1z" fill="#1f8a4c"/><path d="M43 1v16h16z" fill="#a6dcbc"/><path d="M11 30h38v34H11zM11 41h38M11 52h38M24 30v34M37 30v34" fill="none" stroke="#fff" stroke-width="3"/></svg>'; else th.innerHTML = '<svg viewBox="0 0 60 78" width="60" aria-hidden="true"><path d="M1 1h42l16 16v60H1z" fill="#2b6cd4"/><path d="M43 1v16h16z" fill="#a9c8f5"/><path d="M12 32h36M12 42h36M12 52h36M12 62h22" stroke="#fff" stroke-width="4"/></svg>';
+  if (med) { const v = el(/^(MP3|M4A|OGG|OGA|OPUS|WAV|FLAC|AAC)$/.test(med) ? 'audio' : 'video', { controls: true, preload: 'metadata', src: URL.createObjectURL(blob) }); v.setAttribute('aria-label', 'Prévia de ' + name); if (v.tagName === 'VIDEO') { v.muted = true; v.controls = false; v.currentTime = .1; th.append(v); } else { th.innerHTML = '<svg viewBox="0 0 60 60" width="56" aria-hidden="true"><path d="M22 10h26v8H30v26a9 8 0 1 1-8-8z" fill="#f2b632"/></svg>'; note.before(v); v.style.cssText = 'width:100%;height:40px;margin-top:.4rem'; } }
+  else if (gif) th.append(el('img', { src: URL.createObjectURL(new Blob([r.data], { type: 'image/gif' })), alt: 'Prévia do GIF' })); else if (pdf) thumb(r.data.slice(), th); else if (xl) th.innerHTML = '<svg viewBox="0 0 60 78" width="60" aria-hidden="true"><path d="M1 1h42l16 16v60H1z" fill="#1f8a4c"/><path d="M43 1v16h16z" fill="#a6dcbc"/><path d="M11 30h38v34H11zM11 41h38M11 52h38M24 30v34M37 30v34" fill="none" stroke="#fff" stroke-width="3"/></svg>'; else th.innerHTML = '<svg viewBox="0 0 60 78" width="60" aria-hidden="true"><path d="M1 1h42l16 16v60H1z" fill="#2b6cd4"/><path d="M43 1v16h16z" fill="#a9c8f5"/><path d="M12 32h36M12 42h36M12 52h36M12 62h22" stroke="#fff" stroke-width="4"/></svg>';
 }
 async function thumb(data, th) {
   try { const d = await pdfjsLib.getDocument({ data, isEvalSupported: false, verbosity: 0 }).promise, p = await d.getPage(1), v0 = p.getViewport({ scale: 1 }), v = p.getViewport({ scale: 260 / Math.max(v0.width, v0.height) }), c = el('canvas', { width: v.width, height: v.height }); await p.render({ canvasContext: c.getContext('2d'), viewport: v }).promise; th.append(c); d.destroy(); } catch {}
 }
+self.DocTools = { el, result, plural, kb, $ };
+// abas principais
+const view = v => { document.querySelectorAll('[data-v]').forEach(e => e.hidden = e.dataset.v !== v); $('go-doc').setAttribute('aria-selected', v === 'doc'); $('go-down').setAttribute('aria-selected', v === 'down'); };
+const route = () => view(location.hash === '#downloader' ? 'down' : 'doc');
+for (const [id, h, v] of [['go-doc', '#doc', 'doc'], ['go-down', '#downloader', 'down']]) $(id).onclick = () => { try { history.replaceState(null, '', h); } catch {} view(v); };
+document.querySelector('nav.big').onkeydown = e => { if (/^Arrow(Left|Right)$/.test(e.key)) { const b = $(document.activeElement.id === 'go-doc' ? 'go-down' : 'go-doc'); b.focus(); b.click(); } };
+addEventListener('hashchange', route); route();
 $('pick').onclick = () => $('file').click();
 $('file').onchange = e => { add(e.target.files); e.target.value = ''; };
 $('run').onclick = run;
@@ -274,8 +313,8 @@ let depth = 0; const isF = e => e.dataTransfer?.types.includes('Files');
 addEventListener('dragenter', e => { if (isF(e)) { depth++; $('drop').classList.add('over'); } });
 addEventListener('dragleave', e => { if (isF(e) && --depth <= 0) { depth = 0; $('drop').classList.remove('over'); } });
 addEventListener('dragover', e => { if (isF(e)) e.preventDefault(); });
-addEventListener('drop', e => { if (!isF(e)) return; e.preventDefault(); depth = 0; $('drop').classList.remove('over'); add(e.dataTransfer.files); });
-addEventListener('paste', e => { if (e.clipboardData?.files.length) add(e.clipboardData.files); });
+addEventListener('drop', e => { if (!isF(e)) return; e.preventDefault(); depth = 0; $('drop').classList.remove('over'); if (!$('down').hidden) return self.DocTools.dropMedia?.(e.dataTransfer.files); add(e.dataTransfer.files); });
+addEventListener('paste', e => { if (e.clipboardData?.files.length && $('down').hidden) add(e.clipboardData.files); });
 show();
 // aplicativo de janela própria, onde o Claude para computador oferece isso
 (async () => {
@@ -290,6 +329,7 @@ show();
 })().catch(() => {});
 }
 </script>
-<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('select,#ocr').forEach(e=>{was[e.id]=v(e)}));addEventListener('input',e=>{if(e.target.id in was){t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).map(i=>[i,was[i],v($(i))])}))}},true);h?.ready(async d=>{await L;d._?.forEach(([i,a,b])=>{const e=$(i);if(e&&was[i]===a){if(b===!!b)e.checked=b;else e.value=b}})})</script>
+<script src="downloader.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('select,#ocr,#durl').forEach(e=>{was[e.id]=v(e)}));addEventListener('input',e=>{if(e.target.id in was){t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).map(i=>[i,was[i],v($(i))])}))}},true);h?.ready(async d=>{await L;d._?.forEach(([i,a,b])=>{const e=$(i);if(e&&was[i]===a){if(b===!!b)e.checked=b;else e.value=b}})})</script>
 </body>
 </html>
