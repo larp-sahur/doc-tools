@@ -17,7 +17,7 @@ Acesse em <https://larp-sahur.github.io/doc-tools/>.
 
 ## Downloader tools
 
-- **Buscador em tempo real:** botão para arrastar até a barra de favoritos. Ele roda dentro da página visitada e lista os arquivos de vídeo dela, conforme são carregados.
+- **Buscador em tempo real:** botão para arrastar até a barra de favoritos. Ele roda dentro da página visitada e lista os arquivos de vídeo dela, conforme são carregados. O botão "Baixar todos" baixa a lista inteira, um arquivo depois do outro.
 - **Conversor:** transforma um vídeo ou áudio do aparelho em MP4 ou MP3.
 
 Não baixa vídeos do YouTube, transmissões em pedaços (HLS, DASH) nem vídeos protegidos. Baixe só o que é seu ou o que você tem permissão para baixar.
