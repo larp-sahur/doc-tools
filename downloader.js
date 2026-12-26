@@ -20,7 +20,7 @@
   }
   const say = (t, bad) => { $('dst').textContent = t; $('dst').classList.toggle('err', !!bad); };
   const bar = p => { $('dbar').hidden = p === undefined; $('dbar').firstElementChild.style.width = (p || 0) * 100 + '%'; };
-  function lock(b) { busy = b; document.querySelectorAll('#down button:not(#dstop),#down input,#down select').forEach(e => e.disabled = b); $('dstop').hidden = !b; if (!b) { bar(); stopNow = null; } }
+  function lock(b) { busy = b; document.querySelectorAll('#conv button:not(#dstop),#conv input,#conv select').forEach(e => e.disabled = b); $('dstop').hidden = !b; if (!b) { bar(); stopNow = null; } }
   async function job(fn) { if (busy) return; lock(true); try { await fn((t, p) => { say(t); if (p !== undefined) bar(p); }); } catch (e) { if (!e.say) console.error(e); say(e.say ? e.message : 'Algo deu errado. Tente de novo.', e.code !== 'stop'); } finally { lock(false); } }
   const base = n => n.replace(/\.[^.]+$/, '');
   const out = (n, d) => { result(n, { data: d, media: true, warn: [] }); say('Pronto. Salve o resultado abaixo.'); $('out').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); };
@@ -34,8 +34,9 @@
   self.DocTools.dropMedia = fs => local([...fs].find(f => /^(video|audio)\//.test(f.type) || VID.test(f.name) || AUD.test(f.name)));
 
   // ---- botão de favoritos: roda dentro da página visitada ----
-  function finder() {
-    if (/(^|\.)(youtube\.com|youtu\.be)$/i.test(location.hostname)) { alert('O YouTube não permite baixar vídeos por outras ferramentas.'); return; }
+  function finder(app) {
+    var viaApp = app + '/?link=' + encodeURIComponent(location.href) + '#downloader';
+    if (/(^|\.)(youtube\.com|youtu\.be)$/i.test(location.hostname)) { if (confirm('Vídeos do YouTube são baixados pelo Doc tools do seu computador (servidor.py), que precisa estar aberto. Abrir com este link?')) window.open(viaApp, '_blank'); return; }
     var id = 'doc-tools-busca', old = document.getElementById(id); if (old) old.remove();
     var re = /\.(mp4|m4v|webm|mov|ogv|mp3|m4a|ogg)(?=$|[?#])/i, S = {}, parts = false, add = function (u, sure) { try { u = new URL(u, document.baseURI).href; } catch (e) { return; } if (/\.(m3u8|mpd|m4s)(?=$|[?#])/i.test(u) || /twimg\.com\/.*\/(vid|aud)\/(.*\/)?0\/0\//.test(u)) { parts = true; return; } if (/^https?:/.test(u) && (sure || re.test(u)) && !/\.m3u8|\.mpd|\.ts(?=$|\?)/i.test(u)) S[u] = 1; };
     var see = function (d) { d.querySelectorAll('video,audio').forEach(function (v) { if (v.currentSrc || v.src) add(v.currentSrc || v.src, true); }); d.querySelectorAll('video source,audio source').forEach(function (v) { if (v.src) add(v.src, true); }); d.querySelectorAll('a[href]').forEach(function (a) { add(a.href); }); d.querySelectorAll('meta[property^="og:video"]').forEach(function (m) { add(m.content); }); d.querySelectorAll('iframe').forEach(function (f) { try { if (f.contentDocument) see(f.contentDocument); } catch (e) {} }); };
@@ -44,7 +45,7 @@
     var x = document.createElement('button'); x.textContent = '×'; x.setAttribute('aria-label', 'Fechar'); x.style.cssText = 'position:absolute;top:6px;right:6px;width:32px;height:32px;background:none;border:0;color:#fff;font-size:22px;cursor:pointer'; x.onclick = function () { box.remove(); }; box.appendChild(x);
     var list = document.createElement('div'), p = document.createElement('div'), all = document.createElement('button'), n = -1, rows = {}, run = null, was = '';
     all.style.cssText = 'display:block;width:100%;min-height:44px;margin:4px 0 10px;background:#f2b632;color:#14100a;border:0;font:inherit;font-weight:bold;cursor:pointer'; box.appendChild(all); box.appendChild(list);
-    var note = document.createElement('div'); note.textContent = /(^|\.)(x|twitter)\.com$/.test(location.hostname) ? 'O X transmite os vídeos em pedaços, sem um arquivo único para baixar. Use a opção Baixar vídeo do próprio X, quando o autor permitir.' : 'Esta página também transmite vídeo em pedaços, sem um arquivo único. Esses vídeos não entram na lista.'; note.style.cssText = 'padding:8px 0;border-top:1px solid #ffffff22;font-size:14px'; box.appendChild(note);
+    var note = document.createElement('div'); var onX = /(^|\.)(x|twitter)\.com$/.test(location.hostname); note.textContent = onX ? 'O X transmite os vídeos em pedaços. Abra o post do vídeo e use o Doc tools do seu computador (servidor.py). ' : 'Esta página também transmite vídeo em pedaços, sem um arquivo único. Esses vídeos não entram na lista.'; note.style.cssText = 'padding:8px 0;border-top:1px solid #ffffff22;font-size:14px'; if (onX) { var go = document.createElement('a'); go.textContent = 'Abrir no Doc tools'; go.target = '_blank'; go.rel = 'noopener'; go.style.color = '#7ce6ff'; go.onclick = function () { go.href = app + '/?link=' + encodeURIComponent(location.href) + '#downloader'; }; go.href = viaApp; note.appendChild(go); } box.appendChild(note);
     var tip = 'Clique em um nome para baixar ou abrir só ele. Se abrir, use o menu de três pontos do vídeo, Fazer download.'; p.style.cssText = 'margin-top:8px;color:#9aa3a8;font-size:13px'; p.textContent = tip; box.appendChild(p);
     var nameOf = function (u) { var t = u.split(/[?#]/)[0].split('/').pop(); try { t = decodeURIComponent(t); } catch (e) {} return t || 'video'; };
     var row = function (u) { var d = document.createElement('div'), a = document.createElement('a'), s = document.createElement('div'); a.href = u; a.target = '_blank'; a.rel = 'noopener'; a.download = ''; a.textContent = nameOf(u); a.style.cssText = 'color:#7ce6ff'; s.style.cssText = 'font-size:13px;color:#9aa3a8'; d.style.cssText = 'padding:8px 0;border-top:1px solid #ffffff22;overflow-wrap:anywhere'; d.appendChild(a); d.appendChild(s); list.appendChild(d); rows[u] = { s: s, st: '' }; };
@@ -83,7 +84,7 @@
     scan(); var timer = setInterval(function () { if (box.isConnected) scan(); else { clearInterval(timer); if (run) run.abort(); } }, 1000);
     document.body.appendChild(box);
   }
-  $('fav').href = 'javascript:' + encodeURIComponent(`(${finder})()`); $('fav').onclick = e => { e.preventDefault(); $('favmsg').textContent = 'Arraste este botão para a barra de favoritos. Depois, abra a página do vídeo e clique nele lá.'; };
+  $('fav').href = 'javascript:' + encodeURIComponent(`(${finder})(${JSON.stringify(/^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? location.origin : 'http://localhost:8000')})`); $('fav').onclick = e => { e.preventDefault(); $('favmsg').textContent = 'Arraste este botão para a barra de favoritos. Depois, abra a página do vídeo e clique nele lá.'; };
   if (inside) $('dinside').hidden = false;
   self.DocTools.finder = finder;
 })();
