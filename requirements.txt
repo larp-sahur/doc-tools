@@ -1,4 +1,0 @@
-# Usado só por servidor.py, para baixar do YouTube e do X (Twitter).
-# Os sites mudam com frequência: se parar de funcionar, atualize com "pip install -U -r requirements.txt".
-yt-dlp[default,deno]
-imageio-ffmpeg

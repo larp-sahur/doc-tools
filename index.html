@@ -116,33 +116,17 @@ body{margin:0;min-height:100vh;color:var(--tx);font:400 1.2rem/1.35 "Jersey 10",
 #down .err{color:var(--er)}#down #dst{color:var(--cy);margin:.8rem 0 0}#down #dst.err{color:var(--er)}#dst:empty{display:none}#dstop{margin-top:.6rem}#favmsg{color:var(--cy)}#favmsg:not(:empty){margin-top:.8rem}#favmsg:empty{display:none}#dinside{margin:1rem 0 0}#down p{margin:.2rem 0 .8rem}#down p.lim{margin:1rem 0 0}
 .note{border:1px solid var(--gd);padding:.7rem .8rem;margin-bottom:1rem}.note .btn{margin-top:.5rem}
 .app a.fav{border:2px solid var(--gd);color:var(--gd);cursor:grab}
-#ylink{width:100%;margin:.3rem 0 .8rem}.yrow{display:flex;flex-wrap:wrap;gap:.6rem .8rem;align-items:end}.yrow label{display:grid;gap:.3rem}#down #yst{color:var(--cy);margin:.8rem 0 0}#down #yst.err{color:var(--er)}#yst:empty{display:none}#ystop{margin-top:.6rem}#yout a{display:block;margin-top:.5rem;color:var(--cy);overflow-wrap:anywhere}#yoff a{color:var(--cy)}#yoff pre{overflow-x:auto;margin:0 0 .8rem;padding:.6rem .8rem;background:var(--in);font:.85rem/1.5 ui-monospace,monospace}
 #mgo{display:flex;flex-wrap:wrap;gap:.6rem .8rem;align-items:center;margin-top:.8rem}#mname{flex:1 1 100%;overflow-wrap:anywhere}
 </style>
 <div id="down" data-v="down" role="tabpanel" aria-labelledby="go-down" hidden>
-<section class="card"><h2>Baixar do YouTube ou do X (Twitter)</h2>
-<form id="yform" hidden>
-<label for="ylink">Link do vídeo ou do post</label>
-<input id="ylink" type="text" inputmode="url" autocomplete="off" spellcheck="false" required placeholder="https://">
-<div class="yrow"><label>Formato<select id="ytipo"><option value="mp4">Vídeo (MP4)</option><option value="mp3">Só o som (MP3)</option></select></label>
-<label id="yaltbox">Qualidade máxima<select id="yalt"><option value="max">A melhor disponível</option><option value="1080" selected>1080p</option><option value="720">720p</option><option value="480">480p</option></select></label>
-<button class="btn go" id="ygo" type="submit">Baixar</button></div>
-<p id="yst" role="status"></p><div class="bar" id="ybar" hidden><i></i></div><button class="btn" id="ystop" type="button" hidden>Cancelar</button><div id="yout"></div>
-</form>
-<div id="yoff" hidden><p>Esta parte precisa do servidor do Doc tools aberto no seu computador, porque o YouTube e o X não deixam uma página baixar os vídeos direto. Na pasta do projeto, com o Python instalado:</p>
-<pre>python3 -m pip install -r requirements.txt
-python3 servidor.py</pre>
-<p>Depois, abra <a href="http://localhost:8000/#downloader">http://localhost:8000</a>. O passo a passo está no <a href="https://github.com/larp-sahur/doc-tools#baixar-do-youtube-e-do-x-twitter" target="_blank" rel="noopener">README</a>.</p></div>
-<p class="lim">Baixe só o que é seu ou o que você tem permissão para baixar.</p>
-</section>
 <section class="card"><h2>Buscador em tempo real</h2>
 <p>Arraste este botão para a barra de favoritos do navegador. Depois, abra a página do vídeo, clique nele e dê play: os vídeos aparecem em uma lista na própria página, assim que são carregados. Baixe um por um ou use “Baixar todos”.</p>
 <a class="btn fav" id="fav" href="#downloader">Buscador em tempo real</a>
 <p id="favmsg" role="status"></p>
 <div class="note" id="dinside" hidden>Se o botão não arrastar aqui dentro do Claude, use a versão do GitHub.<br><a class="btn" id="dgit" target="_blank" rel="noopener" href="https://larp-sahur.github.io/doc-tools/#downloader">Abrir a versão do GitHub</a></div>
-<p class="lim">Baixe só o que é seu ou o que você tem permissão para baixar. Não funciona com vídeos protegidos ou transmitidos em pedaços. Para o YouTube e o X, use a opção acima.</p>
+<p class="lim">Baixe só o que é seu ou o que você tem permissão para baixar. Não funciona no YouTube nem com vídeos protegidos ou transmitidos em pedaços.</p>
 </section>
-<section class="card" id="conv"><h2>Converter para MP4 ou MP3</h2>
+<section class="card"><h2>Converter para MP4 ou MP3</h2>
 <p>Escolha um vídeo ou áudio do seu aparelho. Ele não é enviado a nenhum servidor.</p>
 <button class="btn" id="mpick" type="button">Escolher arquivo</button><input type="file" id="mfile" hidden accept="video/*,audio/*,.mkv,.avi,.wmv,.flv,.ts,.3gp">
 <div id="mgo" hidden><span id="mname"></span><button class="btn go" id="m4" type="button">Gerar MP4</button><button class="btn go" id="m3" type="button">Gerar MP3</button></div>
@@ -342,7 +326,6 @@ show();
 }
 </script>
 <script src="downloader.js"></script>
-<script src="link.js"></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('select,#ocr').forEach(e=>{was[e.id]=v(e)}));addEventListener('input',e=>{if(e.target.id in was){t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).map(i=>[i,was[i],v($(i))])}))}},true);h?.ready(async d=>{await L;d._?.forEach(([i,a,b])=>{const e=$(i);if(e&&was[i]===a){if(b===!!b)e.checked=b;else e.value=b}})})</script>
 </body>
 </html>
