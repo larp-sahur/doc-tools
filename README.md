@@ -18,7 +18,10 @@ Acesse em <https://larp-sahur.github.io/doc-tools/>.
 ## Downloader tools
 
 - **Buscador em tempo real:** botão para arrastar até a barra de favoritos. Ele roda dentro da página visitada e lista os arquivos de vídeo dela, conforme são carregados. O botão "Baixar todos" baixa a lista inteira, um arquivo depois do outro.
+- **Pixeldrain:** o mesmo botão, clicado em um álbum (`/l/`), arquivo (`/u/`) ou pasta (`/d/`) do Pixeldrain, lista todos os vídeos de uma vez, com as subpastas, e aceita vários links colados. "Baixar todos" salva três por vez na pasta escolhida e pula os que já estão lá. Isso vale no Chrome e no Edge; no Firefox e no Safari, baixa um por vez, até 1,5 GB cada. Valem os limites do Pixeldrain para contas gratuitas, e arquivos que pedem verificação precisam ser baixados na página deles.
 - **Conversor:** transforma um vídeo ou áudio do aparelho em MP4 ou MP3.
+
+Quem já tinha o Buscador na barra de favoritos precisa arrastá-lo de novo para usar no Pixeldrain.
 
 Não baixa vídeos do YouTube, transmissões em pedaços (HLS, DASH) nem vídeos protegidos. Baixe só o que é seu ou o que você tem permissão para baixar.
 
@@ -44,6 +47,7 @@ Depois, acesse <http://localhost:8000>. É preciso internet, porque parte das bi
 | `pdf2xlsx.js` | PDF para Excel (usa a leitura de `pdf2docx.js`) |
 | `vid2gif.js`, `gif-worker.js`, `video-worker.js` | Vídeo para GIF |
 | `downloader.js` | Buscador em tempo real (favorito) e conversão para MP4 e MP3 |
+| `pixeldrain.js` | Parte do Buscador que lista e baixa os vídeos do Pixeldrain |
 | `font-*.js` | Fontes incorporadas aos PDFs |
 | `ocr-por.js` | Modelo de português do OCR |
 | `ffmpeg-wasm.js` | Leitor de vídeo para formatos que o navegador não abre |

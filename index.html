@@ -113,7 +113,7 @@ body{margin:0;min-height:100vh;color:var(--tx);font:400 1.2rem/1.35 "Jersey 10",
 <style>
 
 .app a.btn{display:inline-flex;align-items:center;min-height:44px;padding:.4rem .7rem;border:1px solid var(--bd);color:var(--tx);text-decoration:none}.app a.btn:hover{border-color:var(--sel)}
-#down .err{color:var(--er)}#down #dst{color:var(--cy);margin:.8rem 0 0}#down #dst.err{color:var(--er)}#dst:empty{display:none}#dstop{margin-top:.6rem}#favmsg{color:var(--cy)}#favmsg:not(:empty){margin-top:.8rem}#favmsg:empty{display:none}#dinside{margin:1rem 0 0}#down p{margin:.2rem 0 .8rem}#down p.lim{margin:1rem 0 0}
+#down .err{color:var(--er)}#down #dst{color:var(--cy);margin:.8rem 0 0}#down #dst.err{color:var(--er)}#dst:empty{display:none}#dstop{margin-top:.6rem}#favmsg{color:var(--cy)}#favmsg:not(:empty){margin-top:.8rem}#favmsg:empty{display:none}#dinside{margin:1rem 0 0}#down p{margin:.2rem 0 .8rem}#down p.pix{margin:1rem 0 0}#down p.lim{margin:1rem 0 0}
 .note{border:1px solid var(--gd);padding:.7rem .8rem;margin-bottom:1rem}.note .btn{margin-top:.5rem}
 .app a.fav{border:2px solid var(--gd);color:var(--gd);cursor:grab}
 #mgo{display:flex;flex-wrap:wrap;gap:.6rem .8rem;align-items:center;margin-top:.8rem}#mname{flex:1 1 100%;overflow-wrap:anywhere}
@@ -124,6 +124,7 @@ body{margin:0;min-height:100vh;color:var(--tx);font:400 1.2rem/1.35 "Jersey 10",
 <a class="btn fav" id="fav" href="#downloader">Buscador em tempo real</a>
 <p id="favmsg" role="status"></p>
 <div class="note" id="dinside" hidden>Se o botão não arrastar aqui dentro do Claude, use a versão do GitHub.<br><a class="btn" id="dgit" target="_blank" rel="noopener" href="https://larp-sahur.github.io/doc-tools/#downloader">Abrir a versão do GitHub</a></div>
+<p class="pix"><strong>Pixeldrain:</strong> abra o álbum, o arquivo ou a pasta e clique no botão. Ele lista todos os vídeos de uma vez, sem dar play, e “Baixar todos” salva tudo na pasta que você escolher. Dá para colar vários links na mesma lista.</p>
 <p class="lim">Baixe só o que é seu ou o que você tem permissão para baixar. Não funciona no YouTube nem com vídeos protegidos ou transmitidos em pedaços.</p>
 </section>
 <section class="card"><h2>Converter para MP4 ou MP3</h2>
@@ -325,6 +326,7 @@ show();
 })().catch(() => {});
 }
 </script>
+<script src="pixeldrain.js"></script>
 <script src="downloader.js"></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('select,#ocr').forEach(e=>{was[e.id]=v(e)}));addEventListener('input',e=>{if(e.target.id in was){t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).map(i=>[i,was[i],v($(i))])}))}},true);h?.ready(async d=>{await L;d._?.forEach(([i,a,b])=>{const e=$(i);if(e&&was[i]===a){if(b===!!b)e.checked=b;else e.value=b}})})</script>
 </body>
