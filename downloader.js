@@ -83,7 +83,7 @@
     scan(); var timer = setInterval(function () { if (box.isConnected) scan(); else { clearInterval(timer); if (run) run.abort(); } }, 1000);
     document.body.appendChild(box);
   }
-  $('fav').href = 'javascript:' + encodeURIComponent(`(${finder})()`); $('fav').onclick = e => { e.preventDefault(); $('favmsg').textContent = 'Arraste este botão para a barra de favoritos. Depois, abra a página do vídeo e clique nele lá.'; };
+  $('fav').href = 'javascript:' + encodeURIComponent(`(/(^|\\.)pixeldra(in\\.[a-z]+|\\.in)$/.test(location.hostname)?${self.DocTools.pixeldrain}:${finder})()`); $('fav').onclick = e => { e.preventDefault(); $('favmsg').textContent = 'Arraste este botão para a barra de favoritos. Depois, abra a página do vídeo e clique nele lá.'; };
   if (inside) $('dinside').hidden = false;
   self.DocTools.finder = finder;
 })();
